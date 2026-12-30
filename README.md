@@ -109,7 +109,11 @@ python -m pytest
 
 ## How I built it
 
-I built it with Cursor and Claude, one step at a time. [Decisions](docs/decisions.md) says why it works this way, and [Problems we fixed](docs/problems-we-fixed.md) says what broke.
+This is my project. It started with my own Downloads folder, and with not trusting a tool to move my files without showing me first. I tested it on my own 8 GB laptop, and built it with Cursor and Claude, one step at a time.
+
+- [Decisions](docs/decisions.md): why it works this way
+- [Problems we fixed](docs/problems-we-fixed.md): what went wrong, how it was fixed, and what still isn't solved
+- [Test results](docs/test-results.md): how each model did
 
 ## Limits
 
