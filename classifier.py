@@ -10,7 +10,7 @@ import urllib.request
 from pathlib import Path
 
 import config
-from config import CATEGORIES
+
 
 OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
 MODEL = config.DEFAULT_MODEL

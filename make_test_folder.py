@@ -974,7 +974,7 @@ def soft_blocks(width: int, height: int, rng: random.Random):
 
 
 def write_photo(path: Path, index: int, seed: int) -> None:
-    from PIL import Image, ImageDraw
+    from PIL import ImageDraw
 
     rng = picture_rng(seed, "photo", str(index))
     width, height = rng.choice(PHOTO_SIZES)
