@@ -23,6 +23,8 @@ Real problems found while building and testing, and how each was fixed.
 | Two plain-named copies: the newer one was kept. | The earliest *created* date wins, then modified, then alphabetical. |
 | Duplicates inside subfolders were missed. | The scanner reads every subfolder (except `_safe_to_remove`). Files there stay put unless they're duplicates. |
 | The test generator failed on a time inside the daylight-saving jump (2:56 AM doesn't exist). | Dates are checked against the real local clock before stamping. |
+| If Ask an agent couldn't name any folders, every unclear file went to Other. | The plan stays as it was and a message says so. |
+| Ask an agent had to pick a folder even when it couldn't tell what a file was. | It can answer "Not sure", and the file waits in *No folder* for you. |
 
 ## Undo and delete
 
@@ -48,3 +50,8 @@ Real problems found while building and testing, and how each was fixed.
 | Two Undo buttons, and popups that lingered after Yes. | One Undo with a Yes/No popup. The popup closes first, then "Working…" shows. |
 | Messages couldn't be closed. | Every message has a ✕. |
 | Eval downloads had odd UTC file names. | One Download button with a local-time name. |
+| A new label never pulled files in with AI on, because the code looked for a mode name that no longer existed. | It now checks for any AI scan. |
+| A model that was slow to load left "Ollama did not answer" on screen. | It waits longer, and the note shows once. |
+| A first-time user had to make the practice folder from a terminal. | The start screen has a *Make practice files* button. |
+| A file open in another program stopped Approve halfway. | That file stays where it is, the rest move, and the report names it. |
+| *Open file* in the preview would run a downloaded installer or script. | The button only shows for documents, pictures, media and zip files. |

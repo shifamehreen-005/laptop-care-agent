@@ -4,7 +4,7 @@ Everything runs on your laptop. There is no cloud service and no API key.
 
 ```mermaid
 flowchart LR
-    U([You]) <--> W[Streamlit app<br/>app.py, localhost]
+    U([You]) <--> W[Streamlit app<br/>app.py and ui/, localhost]
     W --> S[Scanner<br/>scanner.py]
     S --> P[Planner<br/>planner.py]
     P --> C[Sorter<br/>classifier.py]

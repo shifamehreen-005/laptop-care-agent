@@ -9,6 +9,11 @@ from scanner import scan_folder
 DUPLICATE_FOLDER = "_safe_to_remove"
 
 
+def action_id(item: dict) -> str:
+    """A file's id: its folder and name. Works for scan records and plan actions."""
+    return f"{item.get('folder') or ''}/{item.get('name') or ''}"
+
+
 def build_plan(files, use_ai=True, debug=False, model=None, with_reason=True) -> list[dict]:
     """One move action per file that should move. Duplicates go to _safe_to_remove."""
     plan = []

@@ -9,6 +9,7 @@ Usage:
 import argparse
 import csv
 import ctypes
+import os
 import random
 import shutil
 import sys
@@ -674,6 +675,10 @@ def stamp(path: Path, when: datetime) -> None:
 
 def set_file_times(path: Path, when: datetime) -> None:
     """Set created and modified together. Windows drops a created date set on its own."""
+    if os.name != "nt":
+        # Other systems can't set a created date, so only the modified time is set.
+        os.utime(path, (when.timestamp(), when.timestamp()))
+        return
     ticks = int((when.timestamp() + 11644473600) * 10_000_000)
     filetime = wintypes.FILETIME(ticks & 0xFFFFFFFF, (ticks >> 32) & 0xFFFFFFFF)
     kernel32 = ctypes.windll.kernel32

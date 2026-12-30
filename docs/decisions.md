@@ -52,7 +52,7 @@ Why Laptop Care Agent works the way it does. Each line is a choice, followed by 
 
 32. **It's an optional toggle and doesn't change the scan.** Qwen runs only after the user asks.
 33. **"Group by file type" is the only fixed rule** (no AI). Every other request, including "sort by semester," is the model's judgment, because a semester boundary is a guess while an extension is not.
-34. **Rules still place the obvious files.** Qwen names 4–8 folders for the leftovers and reads the start, middle and end of each file, since 40 characters missed the topic.
+34. **Rules still place the obvious files.** Qwen reuses the Receipts, School and Work folders, names new ones (never vague ones like Documents or Other) for the leftovers and reads the start, middle and end of each file, since 40 characters missed the topic.
 35. **It always uses `qwen2.5:3b`,** the most accurate model in the evals.
 
 ## Models

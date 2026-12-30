@@ -10,6 +10,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import pytest
+
 import classifier
 import executor
 from planner import build_plan, summary
@@ -141,6 +143,7 @@ def test_undo_does_not_overwrite_a_new_file(tmp_path):
     assert not (folder / "School" / "essay.txt").exists()
 
 
+@pytest.mark.skipif(os.name != "nt", reason="needs a settable creation date (Windows)")
 def test_oldest_plain_name_is_kept(tmp_path):
     folder = Path(tmp_path) / "Downloads"
     folder.mkdir()

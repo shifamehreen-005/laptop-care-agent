@@ -17,8 +17,11 @@ from planner import DUPLICATE_FOLDER, build_plan, summary
 from scanner import assert_readable, scan_folder, sha256_file
 
 
-def apply_plan(plan, approved, log_path, suggestions=False):
-    """Move each approved file. Returns the run id, or None when nothing was approved."""
+def apply_plan(plan, approved, log_path, suggestions=False, stuck=None):
+    """Move each approved file. Returns the run id, or None when nothing was approved.
+
+    A file the system won't let go of is left where it is, and its name added to stuck.
+    """
     # The main plan and the suggested fixes are separate yeses. Default is neither.
     if approved is not True and suggestions is not True:
         print("Not approved. Nothing was moved.")
@@ -33,7 +36,13 @@ def apply_plan(plan, approved, log_path, suggestions=False):
                 continue
         elif approved is not True:
             continue
-        move_one(folder, action, run_id, log_path)
+        try:
+            move_one(folder, action, run_id, log_path)
+        except OSError as err:
+            # Windows holds a file that is open somewhere. The others still move.
+            print(f"Could not move {action.get('name')!r}: {err}")
+            if stuck is not None:
+                stuck.append(action.get("name") or "")
     return run_id
 
 

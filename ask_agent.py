@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from planner import DUPLICATE_FOLDER
+from planner import DUPLICATE_FOLDER, action_id
 
 # What the review screen offers as one-click asks.
 SAMPLES = (
@@ -64,6 +64,10 @@ TYPE_NAMES = {
 }
 
 
+# name_for_file returns this when the model can't tell. The file then waits in No folder.
+UNSURE = "?"
+
+
 def pick_mode(text: str) -> str:
     """Group by extension is the one fixed rule. Every other ask goes to the model."""
     ask = (text or "").casefold()
@@ -80,7 +84,7 @@ def apply_ask(
 ) -> tuple[list[dict], list[dict], str]:
     """Return (new labels, updated plan, short note). name_for_file(record) is used for subject."""
     mode = pick_mode(ask)
-    records = {f"{item.get('folder') or ''}/{item.get('name') or ''}": item for item in files}
+    records = {action_id(item): item for item in files}
     if mode == "judge":
         mapping = {}
         for action in plan:
@@ -130,6 +134,8 @@ def rebuild(plan: list[dict], mapping: dict[str, str]) -> tuple[list[dict], list
         if action.get("destination") == DUPLICATE_FOLDER and not action.get("leave"):
             continue
         dest = mapping.get(action_id(action)) or "Review"
+        if dest == UNSURE:
+            continue
         key = dest.casefold()
         if key not in seen:
             seen.add(key)
@@ -151,6 +157,9 @@ def rebuild(plan: list[dict], mapping: dict[str, str]) -> tuple[list[dict], list
             action.pop("suggested", None)
             continue
         dest = mapping.get(action_id(action)) or "Review"
+        if dest == UNSURE:
+            leave_for_review(action)
+            continue
         label = by_name[dest.casefold()]
         action["destination"] = label["name"]
         action["label_key"] = label["key"]
@@ -163,8 +172,17 @@ def rebuild(plan: list[dict], mapping: dict[str, str]) -> tuple[list[dict], list
     return labels, plan
 
 
-def action_id(action: dict) -> str:
-    return f"{action.get('folder') or ''}/{action.get('name') or ''}"
+def leave_for_review(action: dict) -> None:
+    action.update(
+        destination="",
+        label_key="",
+        leave=True,
+        source="ask",
+        reason="The AI wasn't sure. Please check this one.",
+        moved_by_you=False,
+    )
+    action.pop("suggested", None)
+    action.pop("previous", None)
 
 
 def _key(name: str, labels: list[dict]) -> str:

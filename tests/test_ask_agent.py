@@ -76,3 +76,84 @@ if __name__ == "__main__":
     test_judge_uses_the_names_it_is_given()
     test_a_missing_answer_keeps_the_scan_folder()
     print("ok")
+
+
+def _fake_model(folders, choose):
+    def ask_json(prompt, schema, **kwargs):
+        if "folders" in schema["properties"]:
+            return {"folders": folders}
+        names = [line.split("File name: ")[1] for line in prompt.splitlines() if line.startswith("File name: ")]
+        return {"choices": [choose(name) for name in names]}
+
+    return ask_json
+
+
+def _leftover_files():
+    files = [
+        {"name": "trip_to_japan.txt", "folder": "", "extension": ".txt", "preview_text": "flights and hotel in Tokyo"},
+        {"name": "pasta.txt", "folder": "", "extension": ".txt", "preview_text": "boil the noodles, make the sauce"},
+        {"name": "blob.txt", "folder": "", "extension": ".txt", "preview_text": "qqq zzz qqq zzz qqq zzz"},
+    ]
+    plan = [{"name": f["name"], "folder": "", "destination": "Other"} for f in files]
+    return files, plan
+
+
+def test_invented_folders_hold_their_own_files(monkeypatch):
+    from ui import ask as screen
+
+    answers = {"trip_to_japan.txt": "Travel", "pasta.txt": "Recipes", "blob.txt": "Not sure"}
+    monkeypatch.setattr(screen, "free_for_ask", lambda: None)
+    monkeypatch.setattr(screen, "ask_json", _fake_model(["Travel", "Recipes"], answers.get))
+    files, plan = _leftover_files()
+    named = screen.judge_names(files, plan, "Sort by what's inside")
+    labels, new, _ = ask_agent.apply_ask(
+        plan, files, "Sort by what's inside", name_for_file=lambda r: named[f"/{r['name']}"]
+    )
+    assert sorted(label["name"] for label in labels) == ["Recipes", "Travel"]
+    assert {a["name"]: a["destination"] for a in new} == {
+        "trip_to_japan.txt": "Travel",
+        "pasta.txt": "Recipes",
+        "blob.txt": "",
+    }
+    assert [a["name"] for a in new if a.get("leave")] == ["blob.txt"]
+
+
+def test_no_invented_folders_changes_nothing(monkeypatch):
+    from ui import ask as screen
+
+    monkeypatch.setattr(screen, "free_for_ask", lambda: None)
+    monkeypatch.setattr(screen, "ask_json", _fake_model([], lambda name: "Other"))
+    files, plan = _leftover_files()
+    assert screen.judge_names(files, plan, "Sort by what's inside") is None
+
+
+def test_folders_the_rules_use_are_offered_and_vague_names_are_dropped(monkeypatch):
+    from planner import action_id
+    from ui import ask as screen
+
+    offered = []
+
+    def model(prompt, schema, **kwargs):
+        if "folders" in schema["properties"]:
+            return {"folders": ["Documents", "Other", "Notes", "Travel"]}
+        offered.extend(schema["properties"]["choices"]["items"]["enum"])
+        return {"choices": ["Receipts"]}
+
+    monkeypatch.setattr(screen, "free_for_ask", lambda: None)
+    monkeypatch.setattr(screen, "ask_json", model)
+    files = [
+        {"name": "uber_receipt.txt", "extension": ".txt", "preview_text": "Receipt for your ride"},
+        {"name": "gym.txt", "extension": ".txt", "preview_text": "Your plan renews. We charged 39.00."},
+    ]
+    plan = [{"name": f["name"], "folder": "", "destination": "Review"} for f in files]
+    named = screen.judge_names(files, plan, "Sort by what's inside")
+
+    assert offered == ["Receipts", "Travel", "Not sure"]
+    assert named[action_id(files[1])] == "Receipts"
+
+
+def test_folder_names_run_together_get_a_space():
+    from ui.labels import plain_folder
+
+    assert plain_folder("PartyIdeas") == "Party Ideas"
+    assert plain_folder("Travel") == "Travel"

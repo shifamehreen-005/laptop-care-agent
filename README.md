@@ -24,7 +24,7 @@ My own Downloads folder had grown to 48 GB: 76,507 files across 5,671 folders. S
 | Approve | Only now do files move |
 | Undo | Every file goes back, including deleted ones |
 
-There is also **Ask an agent** (type how you want files sorted) and **Eval** (grade the sorter against an answer key).
+There is also **Ask an agent** (type how you want files sorted, and it names the folders) and **Eval** (grade the sorter against an answer key).
 
 ![Done screen: 52 files moved and 5 duplicates set aside, with Undo under the green bar](docs/img/done.png)
 
@@ -54,6 +54,8 @@ The yellow box is the AI, and the blue ones are ordinary code. [Architecture](do
 
 - Nothing moves without your approval.
 - Files are never overwritten; a name clash gets " (2)".
+- A file that's open in another program is left where it is, and the report names it.
+- The app never runs a downloaded program or script.
 - Duplicates are set aside, not deleted. Deleting needs a Yes, and Restore or Undo can still bring files back.
 - Files you placed yourself are never moved without asking.
 - Folders you made yourself are read, but their files stay put, unless one is an exact duplicate (set aside only after Approve).
@@ -73,32 +75,30 @@ All 11 duplicates were found. The test files and the rules come from the same pr
 
 ## Try it on Windows
 
-1. Install [Python 3.15](https://www.python.org/downloads/) (tick "Add Python to PATH"), [Git](https://git-scm.com/) and [Ollama](https://ollama.com/).
-2. Download the models:
-   ```powershell
-   ollama pull llama3.2:1b
-   ollama pull llama3.2:3b
-   ollama pull qwen2.5:3b
-   ```
-3. Install the project:
+1. Install [Python](https://www.python.org/downloads/) 3.10 or newer and [Git](https://git-scm.com/).
+2. Download the app and start it:
    ```powershell
    git clone https://github.com/shifamehreen-005/laptop-care-agent.git
    cd laptop-care-agent
-   py -3.15 -m venv .venv
-   .venv\Scripts\activate
-   pip install -r requirements.txt
+   .\start.bat
    ```
+   The first start takes a few minutes while it installs what it needs. The app then opens in your browser.
+3. Click **Make practice files**, then **Scan**, look through the plan, **Approve**, and try **Undo**.
 
-Tested on an 8 GB laptop with a GTX 1650. Only one model is loaded at a time.
+The practice files go in `C:\LaptopCareTest\Downloads`, and only that folder is ever changed.
 
-Then make a test folder and start the app:
+### Add the AI
+
+The app works with rules alone. For the AI to sort the unclear files, install [Ollama](https://ollama.com/) and download the models:
 
 ```powershell
-python make_test_folder.py --count 120 --hard 30 --seed 42
-streamlit run app.py
+ollama pull llama3.2:1b
+ollama pull qwen2.5:3b
 ```
 
-Open http://localhost:8501, **Browse** to `C:\LaptopCareTest\Downloads`, **Scan**, review, **Approve**, then try **Undo**.
+`qwen2.5:3b` sorts best and also powers **Ask an agent**, which makes up folder names from your files. You can rename any of them. A file it isn't sure about goes to **No folder** for you to check.
+
+Tested on an 8 GB laptop with a GTX 1650. The first answer can take a few minutes on a slow laptop. `llama3.2:3b` is only needed to compare models in **Eval**.
 
 ## Run the tests
 

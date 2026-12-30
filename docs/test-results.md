@@ -15,7 +15,7 @@ Graded on a generated test folder (158 files: 147 sorted, 11 duplicates). Full t
 - **The 1B model helps, but makes 18 wrong moves.** The 3B models cut that to 3–6 at about twice the time.
 - **Asking for a short reason** helped llama, but not qwen.
 - **The folder was unchanged** after every eval run.
-- **Honest limit:** the test files and the rules come from the same project, so real folders will be harder. *Real-file results: [add after testing ~20 of your own files].*
+- **Honest limit:** the test files and the rules come from the same project, so real folders will be harder.
 - A **wrong move** (a file filed in the wrong folder) is counted separately from Review, because it's worse: the user may not find the file.
 
 These numbers come from one generated test folder. No one else has used the app, and it has not been graded on real files yet.
