@@ -19,3 +19,16 @@ Graded on a generated test folder (158 files: 147 sorted, 11 duplicates). Full t
 - A **wrong move** (a file filed in the wrong folder) is counted separately from Review, because it's worse: the user may not find the file.
 
 These numbers come from one generated test folder. No one else has used the app, and it has not been graded on real files yet.
+
+## Ask an agent
+
+One run each with `qwen2.5:3b` on the 147 practice files that aren't duplicates, request "Sort by what's inside". A file counts as matching only if its folder name is the same as the answer key's, so a sensible new name counts as a miss.
+
+| | Before the folder fix | After |
+|---|---|---|
+| Matches the answer key | 112 | 113 |
+| Receipts, School or Work file in another folder | 28 | 15 |
+| Left for review | 1 | 15 |
+| "Other" file put in a topic folder | 6 | 4 |
+
+The fix was made after looking at these files, so treat the gain with care. It took about 3.5 minutes.

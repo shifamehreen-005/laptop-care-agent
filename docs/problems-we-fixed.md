@@ -15,6 +15,9 @@ Real problems found while building and testing, and how each was fixed.
 | A dead model could hang the eval for minutes. | After 3 silent replies, that model is skipped and unloaded. |
 | Two models in memory made the 8 GB laptop swap, so everything got slow. | Only one model stays loaded. HTML, CSS and code skip the AI on a normal scan. |
 
+| Ask an agent made vague folders (Documents, Notes, Other) and put receipts in look-alike ones. | It reuses Receipts, School and Work, and vague names are dropped. |
+| Folder names came out run together, like "PartyIdeas". | A space is added. |
+
 ## Duplicates and dates
 
 | Problem | Fix |
@@ -55,3 +58,15 @@ Real problems found while building and testing, and how each was fixed.
 | A first-time user had to make the practice folder from a terminal. | The start screen has a *Make practice files* button. |
 | A file open in another program stopped Approve halfway. | That file stays where it is, the rest move, and the report names it. |
 | *Open file* in the preview would run a downloaded installer or script. | The button only shows for documents, pictures, media and zip files. |
+
+## The code
+
+| Problem | Fix |
+|---|---|
+| `app.py` had grown past 2,500 lines and was hard to follow. | The screens moved into `ui/`, one module for each job, and `app.py` only starts the app. |
+| Setting up took several manual steps. | `start.bat` creates the environment, installs what's needed and opens the app. |
+
+## Still not solved
+
+- Ask an agent still files some things wrongly and makes some narrow folders. Check the plan before you approve. [Test results](test-results.md) has the numbers.
+- With *Use AI for unclear files* on, an Ask an agent run asks the small model first and Qwen afterwards, which is slow on an 8 GB laptop.
