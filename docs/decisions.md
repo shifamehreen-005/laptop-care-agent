@@ -76,4 +76,4 @@ Why Laptop Care Agent works the way it does. Each line is a choice, followed by 
 - **The 3B models:** 3–6 wrong moves, which is why Ask uses qwen2.5:3b and why approval stays mandatory.
 - **A short reason before the answer** cut llama3.2:3b's wrong moves from 12 to 6, but didn't help qwen.
 
-Full results are in the README and `evals/`.
+Full results are in [Test results](test-results.md) and [`evals/`](../evals/).
