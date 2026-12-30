@@ -48,7 +48,7 @@ flowchart TD
     class B,C,E,G code
 ```
 
-The yellow box is the AI, and the blue ones are ordinary code. [How it works](docs/how-it-works.md) has more.
+The yellow box is the AI, and the blue ones are ordinary code. [Architecture](docs/architecture.md) shows what runs behind it, and which models it uses. [How it works](docs/how-it-works.md) has more.
 
 ## Safety
 
