@@ -37,12 +37,13 @@ Duplicates have identical contents, whatever their names. In each group:
 |---|---|
 | `config.py` | Test folder, categories, models |
 | `make_test_folder.py` | Builds the fake folder and `labels.csv` |
+| `add_label.py` | Adds one line to the answer key, for a file you add yourself |
 | `scanner.py` | Reads files and finds duplicates (never changes anything) |
 | `classifier.py` + `prompts/sort_prompt.txt` | Rules, then the AI with guardrails |
 | `planner.py` | Builds the plan and its plain-English summary |
 | `executor.py` | Applies an approved plan, deletes with a kept copy, undoes |
 | `app.py` | Starts the app |
-| `ui/` | The screens, one module for each job |
+| `ui/`, `styles.html` | The screens, one module for each job, and their look |
 | `start.bat` | Sets up and starts the app on Windows |
 | `ask_agent.py` | Ask an agent |
 | `evaluate.py`, `eval_view.py`, `evals/run_eval.py` | Eval (read-only) |
@@ -52,5 +53,5 @@ Duplicates have identical contents, whatever their names. In each group:
 | `verify.py` | Folder snapshots for tests and eval |
 | `tests/` | Undo, eval, hard-file and Ask tests |
 | [`decisions.md`](decisions.md) | Why it works this way |
-| [`problems-we-fixed.md`](problems-we-fixed.md) | Bugs found and how they were fixed |
+| [`problems-we-fixed.md`](problems-we-fixed.md) | What went wrong and how it was fixed |
 | [`next-steps.md`](next-steps.md) | Future work |

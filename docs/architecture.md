@@ -27,7 +27,7 @@ flowchart LR
 
 | Model | Used for | Why |
 |---|---|---|
-| `llama3.2:1b` | The default for a normal scan | Fastest, but makes the most wrong moves |
+| `llama3.2:1b` | The default for a normal scan | Fastest, but puts the most files in the wrong folder |
 | `llama3.2:3b` | Optional for a normal scan | More accurate, about twice as slow |
 | `qwen2.5:3b` | Ask an agent, and optional for a scan | Most accurate in the evals |
 

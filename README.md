@@ -64,12 +64,14 @@ The yellow box is the AI, and the blue ones are ordinary code. [Architecture](do
 
 ## Results
 
-On a generated test folder of 158 files (147 sorted, 11 duplicates):
+Tested on 158 generated files: 147 to sort and 11 duplicates.
 
-| Setup | Accuracy | Wrong moves |
-|---|---|---|
-| Rules only | 71.4% | 0 |
-| qwen2.5:3b with rules | 97.3% | 3 |
+| Setup | Sorted correctly | Left for you to sort | Put in the wrong folder |
+|---|---|---|---|
+| Rules only | 105 (71.4%) | 42 | 0 |
+| Rules + `qwen2.5:3b` | 143 (97.3%) | 1 | 3 |
+
+Rules never guess, so in this test nothing went to the wrong folder, but a lot was left over. The AI sorts almost everything and guesses a few wrong. That's why you check the plan before anything moves.
 
 All 11 duplicates were found. The test files and the rules come from the same project, so real folders will be harder. [Test results](docs/test-results.md) compares every model.
 
@@ -98,7 +100,7 @@ ollama pull qwen2.5:3b
 
 `qwen2.5:3b` sorts best and also powers **Ask an agent**, which makes up folder names from your files. You can rename any of them. A file it isn't sure about goes to **No folder** for you to check.
 
-Tested on an 8 GB laptop with a GTX 1650. The first answer can take a few minutes on a slow laptop. `llama3.2:3b` is only needed to compare models in **Eval**.
+Tested on an 8 GB laptop with a GTX 1650. The first answer can take a few minutes on a slow laptop. `llama3.2:3b` is optional.
 
 ## Run the tests
 

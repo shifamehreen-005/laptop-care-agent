@@ -1,4 +1,4 @@
-# Fixes
+# Problems we fixed
 
 Real problems found while building and testing, and how each was fixed.
 
@@ -10,12 +10,13 @@ Real problems found while building and testing, and how each was fixed.
 | It answered "Installers" for almost every document. | The AI may only choose Receipts, School, Work, Other or Review; rules own the file-type folders. |
 | It rambled ("I would categorize this as…"), refused a lease and a gym payment, and invented an answer for an empty file. | Structured JSON output, a system message, and files with no text skip the AI. |
 | CSV files never reached the AI ("no readable text"). | The scanner now previews `.csv` files. |
-| Ask an agent put everything in Review, then "Miscellaneous," and sent screenshots to "Documents." | Rules place the obvious files first. Qwen only names folders for the leftovers, and vague names like Misc become Other. |
+| Ask an agent put everything in Review, then "Miscellaneous," and sent screenshots to "Documents." | Rules place the obvious files first. Qwen only names folders for the leftovers. |
 | Ask only read the first 40 characters, so it missed the topic. | It reads the start, middle and end of each file. |
 | A dead model could hang the eval for minutes. | After 3 silent replies, that model is skipped and unloaded. |
 | Two models in memory made the 8 GB laptop swap, so everything got slow. | Only one model stays loaded. HTML, CSS and code skip the AI on a normal scan. |
-
 | Ask an agent made vague folders (Documents, Notes, Other) and put receipts in look-alike ones. | It reuses Receipts, School and Work, and vague names are dropped. |
+| If Ask an agent couldn't name any folders, every unclear file went to Other. | The plan stays as it was and a message says so. |
+| Ask an agent had to pick a folder even when it couldn't tell what a file was. | It can answer "Not sure", and the file waits in *No folder* for you. |
 | Folder names came out run together, like "PartyIdeas". | A space is added. |
 
 ## Duplicates and dates
@@ -26,8 +27,6 @@ Real problems found while building and testing, and how each was fixed.
 | Two plain-named copies: the newer one was kept. | The earliest *created* date wins, then modified, then alphabetical. |
 | Duplicates inside subfolders were missed. | The scanner reads every subfolder (except `_safe_to_remove`). Files there stay put unless they're duplicates. |
 | The test generator failed on a time inside the daylight-saving jump (2:56 AM doesn't exist). | Dates are checked against the real local clock before stamping. |
-| If Ask an agent couldn't name any folders, every unclear file went to Other. | The plan stays as it was and a message says so. |
-| Ask an agent had to pick a folder even when it couldn't tell what a file was. | It can answer "Not sure", and the file waits in *No folder* for you. |
 
 ## Undo and delete
 

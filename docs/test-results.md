@@ -1,8 +1,14 @@
 # Test results
 
-Graded on a generated test folder (158 files: 147 sorted, 11 duplicates). Full tables are in [`evals/`](../evals/).
+Tested on 158 generated files: 147 to sort and 11 duplicates. Full tables are in [`evals/`](../evals/).
 
-| Setup | Correct | Review | Wrong moves | Accuracy | Time per AI file |
+Each file ends up in one of three ways:
+
+- **Sorted correctly** (*Correct* in the app).
+- **Left for you** (*Review* in the app). The sorter wasn't sure, so it asks. This is safe.
+- **Wrong folder** (*Wrong moves* in the app). The sorter guessed and got it wrong. This is worse, because you may not find the file.
+
+| Setup | Sorted correctly | Left for you | Wrong folder | Accuracy | Time per AI file |
 |---|---|---|---|---|---|
 | Rules only | 105 | 42 | 0 | 71.4% | — |
 | llama3.2:1b (with reason) | 127 | 2 | 18 | 86.4% | 1.1 s |
@@ -11,12 +17,12 @@ Graded on a generated test folder (158 files: 147 sorted, 11 duplicates). Full t
 | **qwen2.5:3b (without reason)** | **143** | **1** | **3** | **97.3%** | **2.0 s** |
 
 - **Duplicates:** 11 found, 0 missed, 0 wrongly flagged.
-- **Rules are safe but limited:** 0 wrong moves, but 42 files left for the user.
-- **The 1B model helps, but makes 18 wrong moves.** The 3B models cut that to 3–6 at about twice the time.
+- **Rules never guess.** Nothing went to the wrong folder, but 42 files were left for you.
+- **The AI guesses.** It sorts almost everything, and gets a few wrong. `llama3.2:1b` put 18 files in the wrong folder. The 3B models put 3 to 6 there, at about twice the time.
+- **So you always check the plan first.** Nothing moves until you approve.
 - **Asking for a short reason** helped llama, but not qwen.
 - **The folder was unchanged** after every eval run.
 - **Honest limit:** the test files and the rules come from the same project, so real folders will be harder.
-- A **wrong move** (a file filed in the wrong folder) is counted separately from Review, because it's worse: the user may not find the file.
 
 These numbers come from one generated test folder. No one else has used the app, and it has not been graded on real files yet.
 

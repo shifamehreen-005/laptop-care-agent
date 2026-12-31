@@ -1,13 +1,13 @@
-# Ideas and future work
+# Next steps
 
 Not built yet. Grouped by what each one would make possible.
 
-## Next steps
+## First
 
 1. **Real-file eval.** Grade about 20 of my own files, labeled by hand. The generated folder is easier than real life, so this is the honest number.
 2. **Approve on real folders.** Today any folder other than the test folder is preview-only. Turn it on once real-file evals and undo have been proven.
 3. **Delete that frees space.** Deleted files are kept in `undo_deleted` until Undo or Restore. Clear those copies after a set time (for example, 30 days) or with a second "Empty for good" step.
-4. **Better default model.** Make `qwen2.5:3b` the default for a normal scan, since it had the fewest wrong moves in the evals.
+4. **Better default model.** Make `qwen2.5:3b` the default for a normal scan, since it put the fewest files in the wrong folder in the evals.
 
 ## Faster, and bigger folders
 

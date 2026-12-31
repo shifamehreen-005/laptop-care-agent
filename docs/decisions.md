@@ -7,7 +7,7 @@ Why Laptop Care Agent works the way it does. Each line is a choice, followed by 
 1. **One job, done well: tidy a folder safely.** One clear story (tidy, ask first, undo) beats a little of everything.
 2. **Ask first, always.** Nothing moves until the user approves. Trust matters more than automation.
 3. **Everything can be undone.** Every move is logged, and Undo puts every file back, including deleted ones.
-4. **A wrong move is worse than Review.** Review asks the user; a wrong move hides a file. Evals count wrong moves separately.
+4. **A file in the wrong folder is worse than a file left for the user.** Leaving it in Review asks the user; the wrong folder hides it. Evals count the two separately.
 5. **Local only.** The agent reads personal files (receipts, school work), so their text never leaves the laptop. It also works offline and costs nothing per file.
 6. **Built for an everyday laptop** (8 GB RAM, GTX 1650). One model is loaded at a time, and small models only.
 
@@ -71,9 +71,9 @@ Why Laptop Care Agent works the way it does. Each line is a choice, followed by 
 
 ## Results that shaped decisions
 
-- **Rules only:** 71.4% correct, 0 wrong moves.
-- **The 1B model:** 18 wrong moves, too many to trust without review.
-- **The 3B models:** 3–6 wrong moves, which is why Ask uses qwen2.5:3b and why approval stays mandatory.
-- **A short reason before the answer** cut llama3.2:3b's wrong moves from 12 to 6, but didn't help qwen.
+- **Rules only:** 71.4% sorted correctly and nothing in the wrong folder, because rules never guess. But 42 files were left for the user.
+- **The 1B model:** 18 files in the wrong folder, too many to trust without review.
+- **The 3B models:** 3 to 6 files in the wrong folder, which is why Ask uses qwen2.5:3b and why approval stays mandatory.
+- **A short reason before the answer** cut llama3.2:3b's files in the wrong folder from 12 to 6, but didn't help qwen.
 
 Full results are in [Test results](test-results.md) and [`evals/`](../evals/).
