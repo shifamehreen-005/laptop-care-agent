@@ -4,7 +4,7 @@ An AI agent that tidies a messy folder on your own laptop. It shows you the plan
 
 https://github.com/user-attachments/assets/f0d7ce19-b207-4bdb-b78b-9b2a80a62835
 
-A 3-and-a-half-minute demo, with sound. It shows every feature, how the app works and which models it uses.
+A 3-and-a-half-minute demo. It starts muted, so click the speaker for sound. It shows every feature, how the app works and which models it uses.
 
 ## Why I made it
 
