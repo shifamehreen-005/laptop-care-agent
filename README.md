@@ -2,9 +2,9 @@
 
 An AI agent that tidies a messy folder on your own laptop. It shows you the plan first, moves nothing until you approve, and can undo everything.
 
-[![Watch the 3-minute demo](docs/img/demo.jpg)](docs/demo.mp4)
+https://github.com/user-attachments/assets/f0d7ce19-b207-4bdb-b78b-9b2a80a62835
 
-**[Watch the demo](docs/demo.mp4)** (3 and a half minutes, with sound). It shows every feature, how the app works and which models it uses.
+A 3-and-a-half-minute demo, with sound. It shows every feature, how the app works and which models it uses.
 
 ## Why I made it
 
