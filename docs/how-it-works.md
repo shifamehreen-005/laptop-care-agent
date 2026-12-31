@@ -12,13 +12,13 @@ flowchart LR
     G --> H[Undo anytime]
 ```
 
-1. **Pick a folder.** System folders (like `C:\Windows`) are blocked. *Approve only moves files in the test folder*; any other folder is preview-only for now.
-2. **Scan.** Reads each file's name, size, dates and the start of its text (PDF, Word, text, CSV). Finds exact duplicates by their contents, not their names.
-3. **Sort.** Rules handle the obvious files (extensions, "Screenshot" names, keywords like *invoice* or *lecture*). A local AI model only sees the leftovers and can only choose Receipts, School, Work, Other or Review.
-4. **Review.** Every file is shown on a label card with the reason it's going there. AI decisions are marked. You can rename, add or remove labels, move files between labels, preview a file, or open it on your PC. Programs and scripts can't be opened from here. Duplicates and large files (over 100 MB) have their own cards.
-5. **Approve.** Nothing moves until you click Approve.
-6. **Done.** Shows what moved, plus disk and battery health. Duplicates sit in `_safe_to_remove`. *Delete files* removes them after a Yes/No, but keeps a copy so *Restore* can bring them back.
-7. **Undo.** Puts every file back, including deleted ones, and removes the empty folders it created.
+- **Pick a folder.** System folders (like `C:\Windows`) are blocked. *Approve only moves files in the test folder*; any other folder is preview-only for now.
+- **Scan.** Reads each file's name, size, dates and the start of its text (PDF, Word, text, CSV). Finds exact duplicates by their contents, not their names.
+- **Sort.** Rules handle the obvious files (extensions, "Screenshot" names, keywords like *invoice* or *lecture*). A local AI model only sees the leftovers and can only choose Receipts, School, Work, Other or Review.
+- **Review.** Every file is shown on a label card with the reason it's going there. AI decisions are marked. You can rename, add or remove labels, move files between labels, preview a file, or open it on your PC. Programs and scripts can't be opened from here. Duplicates and large files (over 100 MB) have their own cards.
+- **Approve.** Nothing moves until you click Approve.
+- **Done.** Shows what moved, plus disk and battery health. Duplicates sit in `_safe_to_remove`. *Delete files* removes them after a Yes/No, but keeps a copy so *Restore* can bring them back.
+- **Undo.** Puts every file back, including deleted ones, and removes the empty folders it created.
 
 **Two extra modes:**
 - **Ask an agent** (a toggle on the start page): after the scan, type a request such as "Sort by what's inside" and `qwen2.5:3b` names new folders for the leftovers and sorts them in. A file it isn't sure about goes to *No folder* for you to check. You can rename any folder. "Group by file type" sorts by extension without AI. Nothing moves until Approve.
@@ -26,10 +26,10 @@ flowchart LR
 
 ## Which duplicate is kept
 
-Duplicates have identical contents, whatever their names. In each group:
-1. Copy-style names ("(1)", " - Copy") always lose.
-2. Otherwise, the file that arrived first (earliest created date) is kept.
-3. Ties go to the older modified date, then alphabetical order.
+Duplicates have identical contents, whatever their names. In each group, the app checks these in order:
+- Copy-style names ("(1)", " - Copy") always lose.
+- Otherwise, the file that arrived first (earliest created date) is kept.
+- Ties go to the older modified date, then alphabetical order.
 
 ## Project files
 

@@ -26,6 +26,19 @@ Each file ends up in one of three ways:
 
 These numbers come from one generated test folder. No one else has used the app, and it has not been graded on real files yet.
 
+## The same test, run again
+
+The big test was run twice. The table above is the first run (15 November). The second run (16 November) was close, but `qwen2.5:3b` did slightly worse:
+
+| Setup | First run | Second run |
+|---|---|---|
+| Rules only | 71.4%, 0 in the wrong folder | 71.4%, 0 in the wrong folder |
+| llama3.2:1b (with reason) | 86.4%, 18 in the wrong folder | 85.0%, 20 in the wrong folder |
+| llama3.2:3b (with reason) | 95.9%, 6 in the wrong folder | 96.6%, 5 in the wrong folder |
+| qwen2.5:3b (without reason) | 97.3%, 3 in the wrong folder | 96.6%, 4 in the wrong folder |
+
+So `qwen2.5:3b` and `llama3.2:3b` are close. Qwen put the fewest files in the wrong folder both times. On the smaller set of 58 practice files, `llama3.2:3b` did slightly better.
+
 ## Ask an agent
 
 One run each with `qwen2.5:3b` on the 147 practice files that aren't duplicates, request "Sort by what's inside". A file counts as matching only if its folder name is the same as the answer key's, so a sensible new name counts as a miss.

@@ -62,7 +62,7 @@ Real problems found while building and testing, and how each was fixed.
 
 | Problem | Fix |
 |---|---|
-| `app.py` had grown past 2,500 lines and was hard to follow. | The screens moved into `ui/`, one module for each job, and `app.py` only starts the app. |
+| `app.py` had grown past 3,100 lines and was hard to follow. | The screens moved into `ui/`, one module for each job, and `app.py` only starts the app. |
 | Setting up took several manual steps. | `start.bat` creates the environment, installs what's needed and opens the app. |
 
 ## Still not solved
